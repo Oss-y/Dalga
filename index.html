@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USV-70 — Bill of Materials &amp; Technical Specs</title>
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --surface-muted: #efefec;
+      --text: #141414;
+      --text-muted: #5a5a58;
+      --border: #d9d9d4;
+      --border-strong: #141414;
+      --accent: #141414;
+      --accent-text: #ffffff;
+      --radius: 6px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111111;
+      --surface: #181818;
+      --surface-muted: #202020;
+      --text: #f0f0ee;
+      --text-muted: #9a9a96;
+      --border: #2e2e2c;
+      --border-strong: #f0f0ee;
+      --accent: #f0f0ee;
+      --accent-text: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    header {
+      border-bottom: 1.5px solid var(--border-strong);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-muted);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      opacity: 0.86;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom-color: var(--border-strong);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      min-width: 190px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+
+    .bom-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .bom-section-header {
+      padding: 9px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .bom-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.12s ease;
+    }
+
+    .bom-row:last-child {
+      border-bottom: none;
+    }
+
+    .bom-row:hover {
+      background: var(--surface-muted);
+    }
+
+    .bom-row.checked .item-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .bom-row.checked .item-note {
+      opacity: 0.7;
+    }
+
+    .check-box {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      margin-top: 2px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 3px;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+    }
+
+    .check-box::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: transform 0.12s ease;
+      background: var(--accent);
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+
+    .check-box:checked::before {
+      transform: scale(1);
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-muted);
+      background: var(--bg);
+    }
+
+    .item-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      line-height: 1;
+    }
+
+    .del-btn:hover {
+      color: var(--text);
+      background: var(--border);
+    }
+
+    .add-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .add-panel h3 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      width: 100%;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+
+    .form-bottom {
+      display: flex;
+      gap: 8px;
+    }
+
+    .spec-section {
+      margin-bottom: 22px;
+    }
+
+    .spec-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-table th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+
+    .spec-table td.val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .photo-slot {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .photo-slot strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .log-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+    }
+
+    .log-item {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+    }
+
+    .log-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .log-text {
+      font-size: 13px;
+      flex: 1;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .reset-confirm {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .reset-confirm.visible {
+      display: inline-flex;
+    }
+
+    .empty-state {
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-bottom {
+        flex-direction: column;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .spec-table td.val {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand-meta">USV-70 PROTOTYPE · v_hull · 775 DC + 3S LiPo</div>
+        <h1>Bill of Materials &amp; Technical Summary</h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="copyBomBtn">Copy To-Buy List</button>
+        <button type="button" class="btn" id="themeToggleBtn">Matte Black</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="bom" role="tab">Parts &amp; BOM</button>
+      <button type="button" class="tab-btn" data-tab="specs" role="tab">Hydrostatics &amp; Dimensions</button>
+      <button type="button" class="tab-btn" data-tab="gallery" role="tab">Gallery &amp; Build Log</button>
+    </nav>
+
+    <!-- TAB 1: BOM -->
+    <section id="tab-bom" class="tab-panel active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">To Buy</div>
+          <div class="stat-value" id="statPending">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Acquired</div>
+          <div class="stat-value" id="statDone">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Readiness</div>
+          <div class="stat-value" id="statPct">0%</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="statusFilters">
+          <button type="button" class="pill active" data-status="all">All</button>
+          <button type="button" class="pill" data-status="pending">To Buy</button>
+          <button type="button" class="pill" data-status="done">Acquired</button>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search parts or notes..." />
+      </div>
+
+      <div class="toolbar" style="margin-top: -6px;">
+        <div class="filter-group" id="catFilters">
+          <button type="button" class="pill active" data-cat="All">All Categories</button>
+          <button type="button" class="pill" data-cat="Propulsion">Propulsion</button>
+          <button type="button" class="pill" data-cat="Electronics">Electronics</button>
+          <button type="button" class="pill" data-cat="Mechanical">Mechanical</button>
+        </div>
+      </div>
+
+      <div id="bomContainer"></div>
+
+      <form id="addItemForm" class="add-panel">
+        <h3>Add New Item</h3>
+        <div class="form-grid">
+          <input type="text" id="newName" class="form-input" placeholder="Part name (e.g. Silicone sealant)" required />
+          <input type="text" id="newQty" class="form-input" placeholder="Qty / Size (e.g. 1 pc)" />
+          <select id="newCat" class="form-input">
+            <option value="Propulsion">Propulsion</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Mechanical" selected>Mechanical</option>
+          </select>
+        </div>
+        <div class="form-bottom">
+          <input type="text" id="newNote" class="form-input" placeholder="Short engineering note (optional)" />
+          <button type="submit" class="btn btn-primary">Add to List</button>
+        </div>
+      </form>
+
+      <div class="footer-actions">
+        <span style="font-size: 12px; color: var(--text-muted);">Changes are saved automatically in your browser.</span>
+        <div>
+          <button type="button" class="btn" id="resetTriggerBtn">Reset to Defaults</button>
+          <span class="reset-confirm" id="resetConfirmBox">
+            <span>Reset list?</span>
+            <button type="button" class="btn btn-primary" id="resetYesBtn">Reset</button>
+            <button type="button" class="btn" id="resetNoBtn">Cancel</button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HYDROSTATICS & DIMENSIONS -->
+    <section id="tab-specs" class="tab-panel">
+      <div class="spec-section">
+        <div class="spec-title">1. Hull &amp; Hydrostatic Parameters (v_hull · Fresh Water ρ = 1000 kg/m³)</div>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Value</th>
+              <th>Verification / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Length Overall (LOA) / Max Beam</td>
+              <td class="val">703.1 × 250.0 mm</td>
+              <td>X = 0 → 703.12 mm; Y = −125 → +125 mm</td>
+            </tr>
+            <tr>
+              <td>Transom Height / Deadrise Angle</td>
+              <td class="val">72.28 mm / 19.02°</td>
+              <td>Continuous V-hull (12.05 mm deeper than v-pad)</td>
+            </tr>
+            <tr>
+              <td>Shell Thickness (Final Print)</td>
+              <td class="val">1.6 mm PETG</td>
+              <td>Bambu Lab X1 Carbon vertical (Z-axis) print</td>
+            </tr>
+            <tr>
+              <td>Design Waterline (1.842 kg)</td>
+              <td class="val">Draft 42.55 mm</td>
+              <td>Transom freeboard 29.73 mm (Rhino Volume = 1,841,736 mm³)</td>
+            </tr>
+            <tr>
+              <td>Target Max Displacement (1.90 kg)</td>
+              <td class="val">Draft ~43.1 mm</td>
+              <td>Transom freeboard ~29.2 mm (upper safety limit 2.0 kg)</td>
+            </tr>
+            <tr>
+              <td>Wetted Surface Area (WSA)</td>
+              <td class="val">1078.9 cm²</td>
+              <td>107,890.7 mm² (excluding waterplane cap)</td>
+            </tr>
+            <tr>
+              <td>LCB / KB</td>
+              <td class="val">219.7 mm / 29.03 mm</td>
+              <td>31.3% LOA from transom (Rhino VolumeCentroid)</td>
+            </tr>
+            <tr>
+              <td>Transverse Stability (BM<sub>T</sub> / KM<sub>T</sub>)</td>
+              <td class="val">134.07 / 163.10 mm</td>
+              <td>I<sub>x</sub> = 246,913,137 mm⁴; GM<sub>T</sub> ≈ 123 mm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="spec-section">
+        <div class="spec-title">2. Drivetrain Layout &amp; 3-Slice Plan (X1 Carbon ≤ 256 mm)</div>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Coordinate / Size</th>
+              <th>Design Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Shaft Axis &amp; Angle</td>
+              <td class="val">5.5° · (0, 0, 18)</td>
+              <td>Transom exit 18 mm above keel; ~185–200 mm shaft length</td>
+            </tr>
+            <tr>
+              <td>Propeller Center</td>
+              <td class="val">(−45, 0, 13.7)</td>
+              <td>38–40 mm 2-blade LH (CCW) ready-made RC propeller</td>
+            </tr>
+            <tr>
+              <td>775 Motor &amp; Stringers</td>
+              <td class="val">X = 130–197 · Y = ±28</td>
+              <td>4.8 mm V-wall clearance; twin 3 × 10 mm stringers</td>
+            </tr>
+            <tr>
+              <td>Slice 1 / Slice 2 / Slice 3</td>
+              <td class="val">210 + 245 + 248.1 mm</td>
+              <td>X = 210 single-wall Engine Room Bulkhead; 0.2 mm flange fit</td>
+            </tr>
+            <tr>
+              <td>Battery Position &amp; LCG</td>
+              <td class="val">X = 215–258 (Transverse)</td>
+              <td>Estimated total LCG ≈ 229.5 mm (32.6% LOA, LCB + 9.8 mm)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="spec-section">
+        <div class="spec-title">3. Measured Component Weights</div>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Measured Mass</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>775 Brushed DC Motor</td>
+              <td class="val">363 g</td>
+              <td>Ø44 × 67 mm</td>
+            </tr>
+            <tr>
+              <td>Power-Xtra 3S 3000 mAh 70C LiPo</td>
+              <td class="val">285 g</td>
+              <td>Factory XT90 female connector</td>
+            </tr>
+            <tr>
+              <td>Rudder Servo</td>
+              <td class="val">49 g</td>
+              <td>Mounted in stern compartment (Slice 1)</td>
+            </tr>
+            <tr>
+              <td>Shaft Coupling (5 × 5 mm)</td>
+              <td class="val">8 g</td>
+              <td>Matches 775 motor (5 mm) to 5 mm shaft</td>
+            </tr>
+            <tr>
+              <td><strong>Measured Subtotal / Est. Total Boat</strong></td>
+              <td class="val">705 g / ~1,570 g</td>
+              <td>~270 g margin below 1,842 g design waterline</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: GALLERY & BUILD LOG -->
+    <section id="tab-gallery" class="tab-panel">
+      <div class="spec-section">
+        <div class="spec-title">Photos &amp; CAD Renders (Ready for GitHub /images/)</div>
+        <div class="gallery-grid">
+          <div class="photo-slot">
+            <strong>01 · Rhino 8 Hull &amp; Sections</strong>
+            Add <code>images/cad-hull.png</code> to your GitHub repo to display here.
+          </div>
+          <div class="photo-slot">
+            <strong>02 · X1 Carbon PETG Prints</strong>
+            Reserved for 3-slice hull print and flange assembly photos.
+          </div>
+          <div class="photo-slot">
+            <strong>03 · Pool / Sea Trials</strong>
+            Reserved for maiden run, trim balance, and waterproofing tests.
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-section">
+        <div class="spec-title">Build &amp; Test Log</div>
+        <div id="logList" class="log-list"></div>
+        <form id="addLogForm" class="form-bottom">
+          <input type="text" id="newLogInput" class="form-input" placeholder="Add a new build or test note..." required />
+          <button type="submit" class="btn btn-primary">Add Entry</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "usv70_bom_en_v3";
+      const LOG_KEY = "usv70_logs_en_v2";
+      const THEME_KEY = "usv70_theme_v1";
+
+      const DEFAULT_ITEMS = [
+        { id: "buy-1", name: "Ready-Made RC Propeller (38–40 mm, 2-Blade, LH)", qty: "1 pc", cat: "Propulsion", note: "4 mm M4 threaded or 4.76 mm (3/16\") drive-dog hub; match directly with shaft kit", done: false, custom: false },
+        { id: "buy-2", name: "Direct-Lock RC Prop Shaft Kit (4 mm M4 or 5 mm / 3/16\" Drive-Dog)", qty: "1 set (~200 mm)", cat: "Propulsion", note: "Includes locknut/drive-dog & stern tube; 5 mm shaft mates with existing 5×5 coupling (4 mm requires 5×4 coupling)", done: false, custom: false },
+        { id: "buy-3", name: "5 × 4 mm Shaft Coupling (Only if buying 4 mm shaft)", qty: "1 pc", cat: "Propulsion", note: "Skip if shaft is 5 mm (5×5 mm coupling already on hand)", done: false, custom: false },
+        { id: "buy-4", name: "Waterproof Shaft Seal", qty: "1–2 pcs", cat: "Propulsion", note: "Match final shaft OD (4 mm or 5 mm), placed ahead of inner bearing", done: false, custom: false },
+        { id: "buy-5", name: "LiPo Balance Charger (Imax B6 or B3 Pro)", qty: "1 pc", cat: "Electronics", note: "3S balance charging — verify cell voltages with multimeter before first charge", done: false, custom: false },
+        { id: "buy-6", name: "Rubber Vibration Damper / TPU Pad", qty: "1 set", cat: "Mechanical", note: "Between 775 motor mount tabs and stringers (or print in TPU on X1C)", done: false, custom: false },
+
+        { id: "own-1", name: "XT90 Male Connector", qty: "1 pc", cat: "Electronics", note: "Hull / BTS7960 side — mates directly with factory XT90 female on 3S pack", done: true, custom: false },
+        { id: "own-2", name: "12 AWG Silicone Wire", qty: "Red + Black", cat: "Electronics", note: "Main power bus — upgraded from 14 AWG for minimal voltage sag", done: true, custom: false },
+        { id: "own-3", name: "775 Brushed DC Motor", qty: "1 pc · 363 g", cat: "Propulsion", note: "Measured weight (Ø44 × 67 mm)", done: true, custom: false },
+        { id: "own-4", name: "Power-Xtra 3S 3000 mAh 70C LiPo Battery", qty: "1 pc · 285 g", cat: "Electronics", note: "Factory XT90 female connector (do not cut)", done: true, custom: false },
+        { id: "own-5", name: "BTS7960 (43A) Motor Driver", qty: "1 pc", cat: "Electronics", note: "Arduino control (integration with Paşa)", done: true, custom: false },
+        { id: "own-6", name: "Rudder Servo", qty: "1 pc · 49 g", cat: "Electronics", note: "Transom starboard-offset rudder actuation", done: true, custom: false },
+        { id: "own-7", name: "5 mm Shaft + 605 Bearings (5 × 14 × 5 mm)", qty: "1 shaft + 2 bearings", cat: "Propulsion", note: "Backup if not switching to 4 mm direct-lock RC shaft kit", done: true, custom: false },
+        { id: "own-8", name: "5 × 5 mm Shaft Coupling", qty: "1 pc · 8 g", cat: "Propulsion", note: "Measured weight — mates 775 motor (5 mm) directly to 5 mm shaft", done: true, custom: false },
+        { id: "own-9", name: "M3 × 10/12 Socket Head Screws & Nyloc Nuts", qty: "1 set", cat: "Mechanical", note: "3-slice hull flanges, stern tube, and rudder bracket", done: true, custom: false },
+        { id: "own-10", name: "XT60 Connector Set & Heat Shrink", qty: "1 set", cat: "Electronics", note: "Auxiliary connections (main power bus uses XT90)", done: true, custom: false }
+      ];
+
+      const DEFAULT_LOGS = [
+        { id: "log-1", date: "12.12.2026", text: "Acquired XT90 male connector and 12 AWG silicone wire; added direct-lock RC prop shaft kit to BOM." },
+        { id: "log-2", date: "09.12.2026", text: "Locked v_hull (19.02° V), 5.5° straight shaft, 210/245/248 mm 3-slice plan, and LCG (229.5 mm) using measured weights." },
+        { id: "log-3", date: "07.12.2026", text: "Verified 28 mm waterjet thrust in PLA test; pivoted to straight propeller for higher efficiency on 775 + 3S." }
+      ];
+
+      function safeRead(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWrite(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // Storage unavailable; keep in-memory state
+        }
+      }
+
+      let items = safeRead(STORAGE_KEY, null);
+      if (!Array.isArray(items) || items.length === 0) {
+        items = DEFAULT_ITEMS.map((x) => Object.assign({}, x));
+      }
+
+      let logs = safeRead(LOG_KEY, null);
+      if (!Array.isArray(logs)) {
+        logs = DEFAULT_LOGS.map((x) => Object.assign({}, x));
+      }
+
+      let statusFilter = "all";
+      let catFilter = "All";
+      let searchTerm = "";
+
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeToggleBtn.textContent = "Matte White";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeToggleBtn.textContent = "Matte Black";
+        }
+      }
+      let currentTheme = safeRead(THEME_KEY, "light");
+      applyTheme(currentTheme);
+
+      themeToggleBtn.addEventListener("click", () => {
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        applyTheme(currentTheme);
+        safeWrite(THEME_KEY, currentTheme);
+      });
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          tabPanels.forEach((p) => p.classList.toggle("active", p.id === "tab-" + target));
+        });
+      });
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderBom() {
+        const pendingCount = items.filter((i) => !i.done).length;
+        const doneCount = items.filter((i) => i.done).length;
+        const total = items.length;
+        const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+        document.getElementById("statPending").textContent = pendingCount;
+        document.getElementById("statDone").textContent = doneCount;
+        document.getElementById("statPct").textContent = pct + "%";
+        document.getElementById("progressFill").style.width = pct + "%";
+
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = items.filter((item) => {
+          if (statusFilter === "pending" && item.done) return false;
+          if (statusFilter === "done" && !item.done) return false;
+          if (catFilter !== "All" && item.cat !== catFilter) return false;
+          if (q) {
+            const hay = (item.name + " " + item.qty + " " + item.note + " " + item.cat).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const container = document.getElementById("bomContainer");
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="bom-list"><div class="empty-state">No parts match the current filter.</div></div>';
+          return;
+        }
+
+        const pendingList = filtered.filter((i) => !i.done);
+        const doneList = filtered.filter((i) => i.done);
+
+        let html = "";
+        if (pendingList.length > 0) {
+          html += renderGroup("To Buy", pendingList);
+        }
+        if (doneList.length > 0) {
+          html += renderGroup("Acquired", doneList);
+        }
+        container.innerHTML = html;
+      }
+
+      function renderGroup(title, list) {
+        const rows = list
+          .map((item) => {
+            const delHtml = item.custom
+              ? `<button type="button" class="del-btn" data-del="${esc(item.id)}" title="Delete">&times;</button>`
+              : "";
+            return `
+              <div class="bom-row ${item.done ? "checked" : ""}">
+                <input type="checkbox" class="check-box" data-toggle="${esc(item.id)}" ${item.done ? "checked" : ""} aria-label="${esc(item.name)}" />
+                <div class="item-body">
+                  <div class="item-top">
+                    <span class="item-name">${esc(item.name)}</span>
+                    <div class="item-meta">
+                      ${item.qty ? `<span class="tag">${esc(item.qty)}</span>` : ""}
+                      <span class="tag">${esc(item.cat)}</span>
+                    </div>
+                  </div>
+                  ${item.note ? `<div class="item-note">${esc(item.note)}</div>` : ""}
+                </div>
+                ${delHtml}
+              </div>`;
+          })
+          .join("");
+
+        return `
+          <div class="bom-list">
+            <div class="bom-section-header">
+              <span>${esc(title)}</span>
+              <span>${list.length} ${list.length === 1 ? "item" : "items"}</span>
+            </div>
+            ${rows}
+          </div>`;
+      }
+
+      document.getElementById("bomContainer").addEventListener("change", (e) => {
+        const id = e.target.getAttribute("data-toggle");
+        if (!id) return;
+        const item = items.find((i) => i.id === id);
+        if (item) {
+          item.done = e.target.checked;
+          safeWrite(STORAGE_KEY, items);
+          renderBom();
+        }
+      });
+
+      document.getElementById("bomContainer").addEventListener("click", (e) => {
+        const id = e.target.getAttribute("data-del");
+        if (!id) return;
+        items = items.filter((i) => i.id !== id);
+        safeWrite(STORAGE_KEY, items);
+        renderBom();
+        showToast("Item removed.");
+      });
+
+      document.getElementById("statusFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-status]");
+        if (!btn) return;
+        statusFilter = btn.getAttribute("data-status");
+        document.querySelectorAll("#statusFilters .pill").forEach((p) => p.classList.toggle("active", p === btn));
+        renderBom();
+      });
+
+      document.getElementById("catFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        catFilter = btn.getAttribute("data-cat");
+        document.querySelectorAll("#catFilters .pill").forEach((p) => p.classList.toggle("active", p === btn));
+        renderBom();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        renderBom();
+      });
+
+      document.getElementById("addItemForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById("newName");
+        const qtyEl = document.getElementById("newQty");
+        const catEl = document.getElementById("newCat");
+        const noteEl = document.getElementById("newNote");
+        const name = nameEl.value.trim();
+        if (!name) return;
+
+        items.unshift({
+          id: "usr-" + Date.now(),
+          name,
+          qty: qtyEl.value.trim() || "1 pc",
+          cat: catEl.value,
+          note: noteEl.value.trim(),
+          done: false,
+          custom: true
+        });
+        safeWrite(STORAGE_KEY, items);
+        nameEl.value = "";
+        qtyEl.value = "";
+        noteEl.value = "";
+        renderBom();
+        showToast("Item added.");
+      });
+
+      document.getElementById("copyBomBtn").addEventListener("click", () => {
+        const pending = items.filter((i) => !i.done);
+        const lines = pending.length
+          ? pending.map((i) => `- [ ] ${i.name} (${i.qty})${i.note ? " — " + i.note : ""}`).join("\n")
+          : "All items acquired.";
+        const text = "USV-70 To-Buy List:\n" + lines;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast("To-buy list copied."),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("To-buy list copied.");
+        } catch (e) {
+          showToast("Copy unavailable.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      const resetTrigger = document.getElementById("resetTriggerBtn");
+      const resetConfirmBox = document.getElementById("resetConfirmBox");
+      resetTrigger.addEventListener("click", () => {
+        resetTrigger.style.display = "none";
+        resetConfirmBox.classList.add("visible");
+      });
+      document.getElementById("resetNoBtn").addEventListener("click", () => {
+        resetConfirmBox.classList.remove("visible");
+        resetTrigger.style.display = "";
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", () => {
+        items = DEFAULT_ITEMS.map((x) => Object.assign({}, x));
+        safeWrite(STORAGE_KEY, items);
+        resetConfirmBox.classList.remove("visible");
+        resetTrigger.style.display = "";
+        renderBom();
+        showToast("Defaults restored.");
+      });
+
+      function renderLogs() {
+        const el = document.getElementById("logList");
+        if (logs.length === 0) {
+          el.innerHTML = '<div class="empty-state">No build notes yet.</div>';
+          return;
+        }
+        el.innerHTML = logs
+          .map(
+            (l) => `
+            <div class="log-item">
+              <span class="log-date">${esc(l.date)}</span>
+              <span class="log-text">${esc(l.text)}</span>
+            </div>`
+          )
+          .join("");
+      }
+
+      document.getElementById("addLogForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("newLogInput");
+        const text = input.value.trim();
+        if (!text) return;
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, "0");
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const yyyy = now.getFullYear();
+        logs.unshift({ id: "log-" + Date.now(), date: `${dd}.${mm}.${yyyy}`, text });
+        safeWrite(LOG_KEY, logs);
+        input.value = "";
+        renderLogs();
+        showToast("Build note added.");
+      });
+
+      renderBom();
+      renderLogs();
+    })();
+  </script>
+</body>
+</html>
